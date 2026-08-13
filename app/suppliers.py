@@ -1,8 +1,10 @@
 from typing import Dict, Any, Optional
 
 
-def get_supplier_for_sku(sku: str, current_stock: Optional[int] = None, threshold: Optional[int] = None) -> Dict[str, Any]:
-        """Retrieve supplier contract/constraints for a given SKU.
+def get_supplier_for_sku(
+    sku: str, current_stock: Optional[int] = None, threshold: Optional[int] = None
+) -> Dict[str, Any]:
+    """Retrieve supplier contract/constraints for a given SKU.
 
         The returned dictionary is a lightweight supplier contract stub and
         contains at least the following keys:
@@ -41,19 +43,19 @@ def get_supplier_for_sku(sku: str, current_stock: Optional[int] = None, threshol
             in the caller (e.g., ``check_and_reorder``).
         """
 
-        # Determine whether restock is needed based on provided values
-        restock_needed = False
-        if current_stock is not None and threshold is not None:
-                restock_needed = current_stock < threshold
+    # Determine whether restock is needed based on provided values
+    restock_needed = False
+    if current_stock is not None and threshold is not None:
+        restock_needed = current_stock < threshold
 
-        # Hardcoded mock response for the domain boundary
-        response: Dict[str, Any] = {
-                "supplier_id": "SUP-882",
-                "name": "Global Electronics Inc.",
-                "lead_time_days": 14,
-                "min_order_qty": 100,
-                "is_active": True,
-                "restock_needed": restock_needed,
-        }
+    # Hardcoded mock response for the domain boundary
+    response: Dict[str, Any] = {
+            "supplier_id": "SUP-882",
+            "name": "Global Electronics Inc.",
+            "lead_time_days": 14,
+            "min_order_qty": 100,
+            "is_active": True,
+            "restock_needed": restock_needed,
+    }
 
-        return response
+    return response

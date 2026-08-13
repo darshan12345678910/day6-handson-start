@@ -1,6 +1,5 @@
 from typing import Dict, Any
 from app.suppliers import get_supplier_for_sku
-from app.warehouses import calculate_transfer_cost
 
 
 def dispatch_purchase_order(supplier_id: str, product_id: str, quantity: int) -> Dict[str, Any]:

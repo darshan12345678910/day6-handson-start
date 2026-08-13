@@ -1,5 +1,4 @@
 # python
-import math
 import pytest
 from app.warehouses import calculate_transfer_cost
 
@@ -51,7 +50,8 @@ def test_zero_weight_with_large_distance_uses_surcharge_only():
 
 def test_tax_rounding_edge_case():
     # weight chosen so base_cost produces a tax that rounds up when rounded to 2 decimals
-    weight = 2.47  # base = 1.235 -> tax = 0.0988 => rounded tax 0.10 -> total 1.335 -> final round 1.33 per Python rounding
+    # base = 1.235 -> tax = 0.0988 => rounded tax 0.10 -> total 1.335 -> final round 1.33 per Python rounding
+    weight = 2.47
     distance = 0.0
     expected = _expected_total(distance, weight)
     assert calculate_transfer_cost(distance, weight) == expected

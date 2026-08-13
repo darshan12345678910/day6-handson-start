@@ -1,4 +1,4 @@
-import pytest
+
 from app.suppliers import get_supplier_for_sku
 
 
@@ -82,7 +82,7 @@ def test_response_contains_all_required_fields():
 def test_response_field_types():
     """Test that response fields have correct data types"""
     resp = get_supplier_for_sku("SKU-012")
-    
+
     assert isinstance(resp["supplier_id"], str), "supplier_id should be string"
     assert isinstance(resp["name"], str), "name should be string"
     assert isinstance(resp["lead_time_days"], int), "lead_time_days should be int"
@@ -126,7 +126,7 @@ def test_different_skus_return_same_supplier():
     resp1 = get_supplier_for_sku("SKU-A")
     resp2 = get_supplier_for_sku("SKU-B")
     resp3 = get_supplier_for_sku("SKU-C")
-    
+
     # All should have same supplier info (excluding restock_needed which depends on params)
     assert resp1["supplier_id"] == resp2["supplier_id"] == resp3["supplier_id"]
     assert resp1["name"] == resp2["name"] == resp3["name"]

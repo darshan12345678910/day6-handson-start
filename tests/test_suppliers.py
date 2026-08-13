@@ -1,3 +1,6 @@
+import math
+from decimal import Decimal
+
 import pytest
 from app.suppliers import get_supplier_for_sku
 
@@ -151,11 +154,6 @@ def test_returned_dict_is_independent_between_calls():
     resp2 = get_supplier_for_sku("SKU-MUTABLE", current_stock=20, threshold=10)
     resp1["supplier_id"] = "MUTATED"
     assert resp2["supplier_id"] == "SUP-882"
-
-from decimal import Decimal
-import math
-import pytest
-from app.suppliers import get_supplier_for_sku
 
 
 def test_decimal_inputs_compare_with_ints_and_decimals():
