@@ -1,0 +1,76 @@
+name: PR Checks — Lint, Style, Type, Tests & Security
+
+on:
+  pull_request:
+    branches:
+      - release/day6_batch1
+
+jobs:
+  pr-validation:
+    name: PR Validation Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── Step 1: Checkout ──────────────────────────────────────────
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── Step 2: Setup Python ──────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ── Step 3: Install dependencies ──────────────────────────────
+      - name: Install all dependencies
+        run: |
+          pip install \
+            flake8 \
+            black \
+            mypy \
+            pytest \
+            pytest-cov \
+            bandit
+
+      # ── Step 4: Lint (flake8) ─────────────────────────────────────
+      - name: Lint — flake8
+        run: |
+          flake8 app/ tests/ \
+            --max-line-length=120 \
+            --exclude=__pycache__ \
+            --statistics \
+            --count
+
+      # ── Step 5: Format check (black) ──────────────────────────────
+      - name: Format check — black
+        run: |
+          black --check --diff app/ tests/ \
+            --line-length=120
+
+      # ── Step 6: Type check (mypy) ─────────────────────────────────
+      - name: Type check — mypy
+        run: |
+          mypy app/ \
+            --ignore-missing-imports \
+            --no-strict-optional
+
+      # ── Step 7: Unit tests (pytest) ───────────────────────────────
+      - name: Unit tests — pytest
+        run: |
+          pytest app/test_suppliers.py tests/ -v
+
+      # ── Step 8: Coverage check ────────────────────────────────────
+      - name: Coverage check — pytest-cov
+        run: |
+          pytest app/test_suppliers.py tests/ \
+            --cov=app \
+            --cov-report=term-missing \
+            --cov-fail-under=80
+
+      # ── Step 9: Security scan (bandit) ────────────────────────────
+      - name: Security scan — bandit
+        run: |
+          bandit -r app/ \
+            -ll \
+            --exclude app/__pycache__ \
+            -q
